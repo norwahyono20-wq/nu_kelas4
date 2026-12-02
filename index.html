@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASAS Gasal KE NU AN Kelas 4 - LP Ma'arif NU Kab. Kudus</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Amiri (untuk teks Arab) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            arab: ['Amiri', 'serif'],
+          },
+          colors: {
+            nu: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              300: '#6ee7b7',
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; }
+      .print-only { display: block !important; }
+    }
+    .arab-text {
+      font-family: 'Amiri', serif;
+      direction: rtl;
+      line-height: 2;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 8px; }
+    ::-webkit-scrollbar-thumb { background: #059669; border-radius: 8px; }
+    ::-webkit-scrollbar-thumb:hover { background: #047857; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+
+  <!-- Toast / Message Box (Pengganti alert) -->
+  <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Custom Confirm Modal (Pengganti confirm) -->
+  <div id="confirm-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-nu-100 transform transition-all">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+        </div>
+        <h3 id="confirm-title" class="text-lg font-bold text-slate-800">Konfirmasi</h3>
+      </div>
+      <p id="confirm-message" class="text-slate-600 text-sm mb-6 leading-relaxed">Apakah Anda yakin?</p>
+      <div class="flex justify-end gap-3">
+        <button id="confirm-cancel" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">Batal</button>
+        <button id="confirm-ok" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-nu-700 hover:bg-nu-800 transition shadow-sm">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header Utama -->
+  <header class="bg-gradient-to-r from-nu-900 via-nu-800 to-nu-700 text-white shadow-lg sticky top-0 z-30 no-print">
+    <div class="max-w-7xl mx-auto px-4 py-3 sm:py-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <!-- Lambang NU Sederhana (SVG) -->
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white/15 backdrop-blur border border-white/25 flex items-center justify-center shrink-0 shadow-inner">
+          <svg class="w-8 h-8 text-amber-300" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="20" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 2"/>
+            <ellipse cx="32" cy="32" rx="10" ry="20" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="12" y1="32" x2="52" y2="32" stroke="currentColor" stroke-width="1.5"/>
+            <polygon points="32,4 34,10 40,10 35,14 37,20 32,16 27,20 29,14 24,10 30,10" fill="#FDE047"/>
+            <circle cx="18" cy="14" r="2" fill="#FDE047"/>
+            <circle cx="46" cy="14" r="2" fill="#FDE047"/>
+            <circle cx="14" cy="24" r="2" fill="#FDE047"/>
+            <circle cx="50" cy="24" r="2" fill="#FDE047"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider bg-amber-400 text-nu-950 px-2 py-0.5 rounded-full">LP Ma'arif NU Kab. Kudus</span>
+            <span class="hidden sm:inline text-xs text-nu-200 font-medium">Kurikulum Merdeka • 2026/2027</span>
+          </div>
+          <h1 class="text-base sm:text-xl font-extrabold tracking-tight mt-0.5">ASAS Gasal: KE NU AN (Kelas 4 MI/SD)</h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Timer Box (Muncul saat ujian berlangsung) -->
+        <div id="timer-box" class="hidden items-center gap-2 bg-nu-950/60 border border-nu-500/40 px-3 py-1.5 rounded-xl">
+          <svg class="w-4 h-4 text-amber-300 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span id="timer-display" class="font-mono font-bold text-sm sm:text-base text-amber-300">90:00</span>
+          <button id="btn-toggle-timer" title="Jeda / Lanjutkan Waktu" class="p-1 rounded-lg hover:bg-white/10 text-nu-200 transition">
+            <svg id="icon-pause" class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zM7 8a1 1 0 012 0v4a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v4a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+            <svg id="icon-play" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/></svg>
+          </button>
+          <button id="btn-reset-timer" title="Reset Waktu 90 Menit" class="p-1 rounded-lg hover:bg-white/10 text-nu-200 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          </button>
+        </div>
+
+        <!-- Tombol Mode Guru -->
+        <button onclick="openTeacherModal()" class="flex items-center gap-1.5 bg-white/15 hover:bg-white/25 border border-white/25 text-white px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">
+          <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <span>Kisi-Kisi & Kunci <span class="hidden md:inline">(Mode Guru)</span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Konten Utama -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+
+    <!-- VIEW 1: HALAMAN LOGIN / IDENTITAS SISWA -->
+    <section id="view-login" class="max-w-2xl mx-auto mt-2 sm:mt-6">
+      <div class="bg-white rounded-3xl shadow-xl border border-nu-100 overflow-hidden">
+        <div class="bg-gradient-to-br from-nu-800 to-nu-600 p-6 sm:p-8 text-white relative overflow-hidden">
+          <div class="relative z-10">
+            <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-semibold mb-3">Asesmen Sumatif Akhir Semester Gasal</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">Selamat Datang, Anak-Anak Hebat!</h2>
+            <p class="text-nu-100 text-sm sm:text-base">Mata Pelajaran <strong>KE NU AN (Ahlussunnah wal Jama'ah)</strong> Kelas IV Madrasah Ibtidaiyah / SD Ma'arif NU Kabupaten Kudus.</p>
+          </div>
+          <div class="absolute -right-8 -bottom-8 w-40 h-40 rounded-full bg-white/10"></div>
+        </div>
+
+        <div class="p-6 sm:p-8">
+          <!-- Info Ringkas Ujian -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+            <div class="bg-nu-50 border border-nu-100 p-3 rounded-2xl text-center">
+              <div class="text-xs text-nu-700 font-medium">Total Soal</div>
+              <div class="text-lg font-extrabold text-nu-900">50 Butir</div>
+            </div>
+            <div class="bg-nu-50 border border-nu-100 p-3 rounded-2xl text-center">
+              <div class="text-xs text-nu-700 font-medium">PG & PGK</div>
+              <div class="text-lg font-extrabold text-nu-900">30 + 5</div>
+            </div>
+            <div class="bg-nu-50 border border-nu-100 p-3 rounded-2xl text-center">
+              <div class="text-xs text-nu-700 font-medium">Isian & Uraian</div>
+              <div class="text-lg font-extrabold text-nu-900">10 + 5</div>
+            </div>
+            <div class="bg-amber-50 border border-amber-200 p-3 rounded-2xl text-center">
+              <div class="text-xs text-amber-800 font-medium">Alokasi Waktu</div>
+              <div class="text-lg font-extrabold text-amber-900">90 Menit</div>
+            </div>
+          </div>
+
+          <!-- Form Identitas -->
+          <form id="login-form" class="space-y-4">
+            <div>
+              <label for="student-name" class="block text-sm font-bold text-slate-700 mb-1.5">Nama Lengkap Siswa <span class="text-red-500">*</span></label>
+              <input type="text" id="student-name" required placeholder="Contoh: Ahmad Zaki Mubarok" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-nu-600 focus:ring-4 focus:ring-nu-500/15 outline-none transition text-sm sm:text-base" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="student-class" class="block text-sm font-bold text-slate-700 mb-1.5">Kelas <span class="text-red-500">*</span></label>
+                <input type="text" id="student-class" value="IV (Empat)" required placeholder="Contoh: IV-A" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-nu-600 focus:ring-4 focus:ring-nu-500/15 outline-none transition text-sm sm:text-base" />
+              </div>
+              <div>
+                <label for="student-absen" class="block text-sm font-bold text-slate-700 mb-1.5">Nomor Absen <span class="text-red-500">*</span></label>
+                <input type="number" id="student-absen" min="1" max="60" required placeholder="Contoh: 12" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-nu-600 focus:ring-4 focus:ring-nu-500/15 outline-none transition text-sm sm:text-base" />
+              </div>
+            </div>
+
+            <div>
+              <label for="student-school" class="block text-sm font-bold text-slate-700 mb-1.5">Nama Madrasah / Sekolah</label>
+              <input type="text" id="student-school" placeholder="Contoh: MI NU Banat Kudus / MI Ma'arif..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-nu-600 focus:ring-4 focus:ring-nu-500/15 outline-none transition text-sm sm:text-base" />
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs sm:text-sm text-slate-600 space-y-1.5">
+              <p class="font-bold text-slate-800">Petunjuk Pengerjaan:</p>
+              <ul class="list-disc list-inside space-y-1">
+                <li>Berdoalah terlebih dahulu sebelum mengerjakan soal (<em>Bismillahirrahmanirrahim</em>).</li>
+                <li>Nomor <strong>1 – 30</strong> adalah Pilihan Ganda (pilih 1 jawaban paling benar).</li>
+                <li>Nomor <strong>31 – 35</strong> adalah Pilihan Ganda Kompleks (pilih <strong>lebih dari satu</strong> jawaban yang benar).</li>
+                <li>Nomor <strong>36 – 45</strong> adalah Isian Singkat (Isian 1 – 10) dan Nomor <strong>46 – 50</strong> adalah Uraian (Uraian 1 – 5).</li>
+              </ul>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-nu-700 to-nu-600 hover:from-nu-800 hover:to-nu-700 text-white font-bold text-base shadow-lg shadow-nu-600/25 transition flex items-center justify-center gap-2 cursor-pointer">
+              <span>Mulai Mengerjakan Soal</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: HALAMAN UJIAN INTERAKTIF -->
+    <section id="view-exam" class="hidden">
+      <!-- Info Bar Peserta -->
+      <div class="bg-white rounded-2xl p-4 mb-5 shadow-sm border border-nu-100 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-nu-100 text-nu-800 font-extrabold flex items-center justify-center text-sm" id="avatar-initials">AZ</div>
+          <div>
+            <div class="font-bold text-slate-800 text-sm sm:text-base" id="display-name">Nama Siswa</div>
+            <div class="text-xs text-slate-500"><span id="display-class">Kelas IV</span> • Absen <span id="display-absen">-</span> <span id="display-school-wrap"></span></div>
+          </div>
+        </div>
+        <div class="flex items-center gap-4 text-xs sm:text-sm">
+          <div class="bg-nu-50 text-nu-800 px-3 py-1.5 rounded-xl font-semibold border border-nu-200">
+            Terjawab: <span id="answered-count" class="font-extrabold">0</span> / 50
+          </div>
+          <button onclick="confirmSubmitExam()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold px-4 py-2 rounded-xl shadow-sm transition cursor-pointer">
+            Selesai & Kumpulkan
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Kolom Kiri: Area Soal -->
+        <div class="lg:col-span-8 bg-white rounded-3xl shadow-md border border-slate-200/80 p-5 sm:p-8">
+          <!-- Header Soal -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+            <div class="flex items-center gap-2">
+              <span id="q-number-badge" class="px-3.5 py-1.5 rounded-xl bg-nu-700 text-white font-extrabold text-sm">Soal No. 1</span>
+              <span id="q-type-badge" class="px-3 py-1 rounded-xl bg-nu-50 text-nu-800 border border-nu-200 font-semibold text-xs">Pilihan Ganda</span>
+            </div>
+            <div class="flex items-center gap-2 text-xs text-slate-500">
+              <span id="q-element-badge" class="bg-slate-100 px-2.5 py-1 rounded-lg font-medium">Elemen: Sejarah NU</span>
+              <span id="q-level-badge" class="bg-amber-50 text-amber-800 border border-amber-200 px-2.5 py-1 rounded-lg font-bold">Level C1</span>
+            </div>
+          </div>
+
+          <!-- Teks Pertanyaan -->
+          <div id="q-prompt" class="text-base sm:text-lg font-semibold text-slate-800 leading-relaxed mb-6">
+            <!-- Diisi dinamis oleh JS -->
+          </div>
+
+          <!-- Area Pilihan Jawaban / Input -->
+          <div id="q-options-area" class="space-y-3 mb-8">
+            <!-- Diisi dinamis oleh JS -->
+          </div>
+
+          <!-- Navigasi Bawah Soal -->
+          <div class="pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+            <button id="btn-prev" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 font-semibold text-sm flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+              <span>Sebelumnya</span>
+            </button>
+
+            <label class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 font-semibold text-sm cursor-pointer select-none transition">
+              <input type="checkbox" id="chk-doubt" onchange="toggleDoubt()" class="w-4 h-4 accent-amber-500 rounded" />
+              <span>Ragu-ragu</span>
+            </label>
+
+            <button id="btn-next" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl bg-nu-700 hover:bg-nu-800 text-white font-semibold text-sm flex items-center gap-1.5 transition shadow-sm cursor-pointer">
+              <span id="btn-next-text">Selanjutnya</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Navigasi Nomor Soal -->
+        <div class="lg:col-span-4 bg-white rounded-3xl shadow-md border border-slate-200/80 p-5 sticky top-24">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-bold text-slate-800 text-sm">Navigasi Nomor Soal</h3>
+            <span class="text-xs text-slate-500">Klik nomor untuk pindah</span>
+          </div>
+
+          <!-- Legenda Warna -->
+          <div class="grid grid-cols-3 gap-1.5 text-[11px] mb-4 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-nu-600 inline-block"></span> Dijawab</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Ragu</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Kosong</div>
+          </div>
+
+          <!-- Grid Nomor per Bagian -->
+          <div class="space-y-3 max-h-[55vh] overflow-y-auto pr-1">
+            <div>
+              <div class="text-[11px] font-bold text-nu-800 uppercase tracking-wider mb-1.5">A. Pilihan Ganda (1 – 30)</div>
+              <div id="nav-grid-pg" class="grid grid-cols-6 sm:grid-cols-10 lg:grid-cols-6 gap-1.5"></div>
+            </div>
+            <div>
+              <div class="text-[11px] font-bold text-nu-800 uppercase tracking-wider mb-1.5">B. PG Kompleks (31 – 35)</div>
+              <div id="nav-grid-pgk" class="grid grid-cols-6 sm:grid-cols-10 lg:grid-cols-6 gap-1.5"></div>
+            </div>
+            <div>
+              <div class="text-[11px] font-bold text-nu-800 uppercase tracking-wider mb-1.5">C. Isian Singkat (36 – 45)</div>
+              <div id="nav-grid-isian" class="grid grid-cols-6 sm:grid-cols-10 lg:grid-cols-6 gap-1.5"></div>
+            </div>
+            <div>
+              <div class="text-[11px] font-bold text-nu-800 uppercase tracking-wider mb-1.5">D. Uraian (46 – 50)</div>
+              <div id="nav-grid-uraian" class="grid grid-cols-6 sm:grid-cols-10 lg:grid-cols-6 gap-1.5"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: HALAMAN HASIL & PEMBAHASAN -->
+    <section id="view-result" class="hidden space-y-6">
+      <!-- Kartu Skor Utama -->
+      <div class="bg-white rounded-3xl shadow-xl border border-nu-100 overflow-hidden">
+        <div class="bg-gradient-to-r from-nu-900 via-nu-800 to-nu-700 p-6 sm:p-8 text-white">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-amber-400 text-nu-950 font-bold text-xs uppercase tracking-wider">Laporan Hasil Asesmen</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold mt-2" id="res-student-name">Nama Siswa</h2>
+              <p class="text-nu-100 text-sm mt-1" id="res-student-meta">Kelas IV • No. Absen 1</p>
+            </div>
+            <div class="flex gap-2 no-print">
+              <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-white text-nu-900 hover:bg-nu-50 font-bold text-sm flex items-center gap-2 shadow transition cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                <span>Cetak / Simpan PDF</span>
+              </button>
+              <button onclick="restartExam()" class="px-4 py-2.5 rounded-xl bg-nu-600 hover:bg-nu-500 border border-nu-400 text-white font-bold text-sm transition cursor-pointer">
+                Ulangi Latihan
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8">
+          <!-- Ringkasan Nilai -->
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+            <div class="bg-gradient-to-br from-nu-50 to-emerald-100/60 border border-nu-200 rounded-2xl p-5 text-center">
+              <div class="text-xs font-bold text-nu-800 uppercase">Nilai Otomatis (No. 1–45)</div>
+              <div class="text-4xl font-extrabold text-nu-900 my-1" id="res-auto-score">0</div>
+              <div class="text-xs text-nu-700" id="res-predicate">Predikat: -</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col justify-center">
+              <div class="text-xs text-slate-500 font-semibold">A. Pilihan Ganda (1–30)</div>
+              <div class="text-xl font-extrabold text-slate-800 mt-1"><span id="res-pg-correct">0</span> / 30 Benar</div>
+              <div class="text-xs text-slate-500 mt-0.5">Bobot: 1 poin / soal</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col justify-center">
+              <div class="text-xs text-slate-500 font-semibold">B. PG Kompleks (31–35)</div>
+              <div class="text-xl font-extrabold text-slate-800 mt-1"><span id="res-pgk-correct">0</span> / 5 Benar</div>
+              <div class="text-xs text-slate-500 mt-0.5">Bobot: 2 poin / soal</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col justify-center">
+              <div class="text-xs text-slate-500 font-semibold">C. Isian Singkat (36–45)</div>
+              <div class="text-xl font-extrabold text-slate-800 mt-1"><span id="res-isian-correct">0</span> / 10 Benar</div>
+              <div class="text-xs text-slate-500 mt-0.5">Bobot: 2 poin / soal</div>
+            </div>
+          </div>
+
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs sm:text-sm text-amber-900 flex items-start gap-3">
+            <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <div>
+              <strong>Catatan Penilaian Uraian (Nomor 46 – 50 / Uraian 1 – 5):</strong> Soal uraian dikoreksi secara manual oleh Bapak/Ibu Guru atau dicocokkan secara mandiri menggunakan <strong>Kunci Jawaban & Rubrik Penilaian</strong> di bawah ini (maksimal 20 poin; total skor keseluruhan 100 poin).
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review Pembahasan Lengkap 50 Soal -->
+      <div class="bg-white rounded-3xl shadow-md border border-slate-200 p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-800">Pembahasan & Koreksi Jawaban (50 Soal)</h3>
+          <div class="flex gap-2 no-print">
+            <button onclick="filterReview('all')" class="filter-rev-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-nu-700 text-white cursor-pointer">Semua (50)</button>
+            <button onclick="filterReview('wrong')" class="filter-rev-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Perlu Diperbaiki</button>
+            <button onclick="filterReview('uraian')" class="filter-rev-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Uraian (46–50)</button>
+          </div>
+        </div>
+
+        <div id="review-list" class="space-y-4">
+          <!-- Diisi dinamis oleh JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL MODE GURU: KISI-KISI & KUNCI JAWABAN LENGKAP -->
+  <div id="teacher-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-6">
+    <div class="bg-white rounded-3xl max-w-6xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-nu-200 overflow-hidden">
+      <div class="bg-nu-900 text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Dokumen Guru • LP Ma'arif NU Kab. Kudus</span>
+          <h3 class="text-lg sm:text-xl font-extrabold">Kisi-Kisi & Kunci Jawaban KE NU AN Kelas 4 (50 Soal)</h3>
+        </div>
+        <button onclick="closeTeacherModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Filter Pencarian Kisi-kisi -->
+      <div class="p-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <input type="text" id="teacher-search" onkeyup="renderTeacherTable()" placeholder="Cari materi, indikator, elemen, atau nomor soal..." class="px-4 py-2 rounded-xl border border-slate-300 text-sm w-full sm:w-80 focus:border-nu-600 outline-none" />
+        <div class="flex flex-wrap gap-1.5 text-xs">
+          <button onclick="setTeacherFilter('ALL')" class="t-filter-btn px-3 py-1.5 rounded-lg font-bold bg-nu-700 text-white cursor-pointer">Semua (50)</button>
+          <button onclick="setTeacherFilter('PG')" class="t-filter-btn px-3 py-1.5 rounded-lg font-bold bg-white border border-slate-300 text-slate-700 cursor-pointer">PG (1–30)</button>
+          <button onclick="setTeacherFilter('PGK')" class="t-filter-btn px-3 py-1.5 rounded-lg font-bold bg-white border border-slate-300 text-slate-700 cursor-pointer">PGK (31–35)</button>
+          <button onclick="setTeacherFilter('ISIAN')" class="t-filter-btn px-3 py-1.5 rounded-lg font-bold bg-white border border-slate-300 text-slate-700 cursor-pointer">Isian (36–45)</button>
+          <button onclick="setTeacherFilter('URAIAN')" class="t-filter-btn px-3 py-1.5 rounded-lg font-bold bg-white border border-slate-300 text-slate-700 cursor-pointer">Uraian (46–50)</button>
+        </div>
+      </div>
+
+      <!-- Tabel Kisi-Kisi -->
+      <div class="overflow-auto flex-1 p-4">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-nu-50 text-nu-900 border-b-2 border-nu-200">
+              <th class="p-3 font-bold">No. Aplikasi</th>
+              <th class="p-3 font-bold">No. Kisi-Kisi</th>
+              <th class="p-3 font-bold">Elemen & Materi</th>
+              <th class="p-3 font-bold">Indikator Soal</th>
+              <th class="p-3 font-bold text-center">Level</th>
+              <th class="p-3 font-bold">Kunci Jawaban</th>
+            </tr>
+          </thead>
+          <tbody id="teacher-table-body" class="divide-y divide-slate-200">
+            <!-- Diisi dinamis oleh JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-500 no-print mt-10">
+    <p class="font-semibold text-nu-800">Asesmen Sumatif Akhir Semester Gasal Tahun Ajaran 2026/2027 • LP Ma'arif NU Kabupaten Kudus</p>
+    <p class="mt-0.5">Mata Pelajaran KE NU AN (Ahlussunnah wal Jama'ah) Kelas IV Madrasah Ibtidaiyah / Sekolah Dasar</p>
+  </footer>
+
+  <!-- SCRIPT APLIKASI & BANK 50 SOAL KE NU AN -->
+  <script>
+    /**
+     * BANK DATA 50 SOAL KE NU AN KELAS 4 SD/MI
+     * Disusun 100% sesuai Kisi-Kisi ASAS Gasal 2026/2027 LP Ma'arif NU Kabupaten Kudus (Halaman 56-60 PDF)
+     */
+    const QUESTIONS = [
+      // ==================== BAGIAN A: PILIHAN GANDA (1 - 30) ====================
+      {
+        id: 1, kisiNo: "PG 1", type: "PG", element: "Sejarah NU", level: "C1",
+        materi: "Memahami sejarah singkat Jam'iyah Nahdlatul Ulama",
+        indicator: "Menentukan tanggal berdirinya NU",
+        prompt: "Jam'iyah Nahdlatul Ulama (NU) didirikan oleh para ulama pesantren di Surabaya pada tanggal ....",
+        options: [
+          "31 Januari 1926 M / 16 Rajab 1344 H",
+          "22 Oktober 1945 M / 15 Dzulqa'dah 1364 H",
+          "17 Agustus 1945 M / 9 Ramadhan 1364 H",
+          "10 November 1945 M / 5 Dzulhijjah 1364 H"
+        ],
+        answer: 0,
+        explanation: "Nahdlatul Ulama (NU) berdiri pada tanggal 31 Januari 1926 M bertepatan dengan 16 Rajab 1344 H di Kampung Kertopaten, Surabaya."
+      },
+      {
+        id: 2, kisiNo: "PG 2", type: "PG", element: "Sejarah NU", level: "C2",
+        materi: "Memahami sejarah singkat Jam'iyah Nahdlatul Ulama",
+        indicator: "Menentukan arti Nahdlatul Ulama",
+        prompt: "Secara bahasa, nama organisasi <strong>Nahdlatul Ulama</strong> memiliki arti ....",
+        options: [
+          "Persatuan umat Islam",
+          "Kebangkitan para ulama",
+          "Perjuangan para santri",
+          "Cahaya pengetahuan Islam"
+        ],
+        answer: 1,
+        explanation: "Kata 'Nahdlah' berarti kebangkitan, dan 'Ulama' berarti para ulama/cendekiawan muslim. Jadi Nahdlatul Ulama artinya kebangkitan para ulama."
+      },
+      {
+        id: 3, kisiNo: "PG 3", type: "PG", element: "Sejarah NU", level: "C1",
+        materi: "Memahami sejarah singkat Jam'iyah Nahdlatul Ulama",
+        indicator: "Mengidentifikasi tokoh pendiri NU",
+        prompt: "Berikut ini yang merupakan tokoh-tokoh ulama utama pendiri Jam'iyah Nahdlatul Ulama adalah ....",
+        options: [
+          "KH. Ahmad Dahlan, KH. Mas Mansur, dan KH. Agus Salim",
+          "KH. Hasyim Asy'ari, KH. Abdul Wahab Hasbullah, dan KH. Bisri Syansuri",
+          "Sunan Kalijaga, Sunan Kudus, dan Sunan Muria",
+          "Pangeran Diponegoro, Tuanku Imam Bonjol, dan Cut Nyak Dien"
+        ],
+        answer: 1,
+        explanation: "Tiga serangkai tokoh ulama utama pendiri NU adalah KH. Hasyim Asy'ari, KH. Abdul Wahab Hasbullah, dan KH. Bisri Syansuri."
+      },
+      {
+        id: 4, kisiNo: "PG 4", type: "PG", element: "Sejarah NU", level: "C1",
+        materi: "Memahami sejarah singkat Jam'iyah Nahdlatul Ulama",
+        indicator: "Menyebutkan guru KH. Hasyim Asy'ari",
+        prompt: "Guru KH. Hasyim Asy'ari di Bangkalan, Madura, yang memberikan restu berdirinya NU dengan mengirimkan isyarat tongkat dan tasbih adalah ....",
+        options: [
+          "Syekh Nawawi al-Bantani",
+          "Syekh Ahmad Khatib al-Minangkabawi",
+          "Syaikhona Kholil Bangkalan",
+          "Sunan Ampel Surabaya"
+        ],
+        answer: 2,
+        explanation: "Syaikhona Kholil Bangkalan (Madura) adalah guru KH. Hasyim Asy'ari dan KH. Abdul Wahab Hasbullah yang memberikan restu pendirian NU melalui KHR. As'ad Syamsul Arifin."
+      },
+      {
+        id: 5, kisiNo: "PG 5", type: "PG", element: "Sejarah NU", level: "C2",
+        materi: "Memahami sejarah singkat Jam'iyah Nahdlatul Ulama",
+        indicator: "Menjelaskan latar belakang pendirian NU",
+        prompt: "Salah satu latar belakang utama berdirinya Jam'iyah Nahdlatul Ulama pada tahun 1926 adalah ....",
+        options: [
+          "Mendirikan partai politik untuk mengikuti pemilu",
+          "Mempertahankan ajaran Ahlussunnah wal Jama'ah dan mengirim delegasi Komite Hijaz",
+          "Menghapuskan sistem pendidikan pondok pesantren",
+          "Mengganti sistem bermadzhab di tanah air"
+        ],
+        answer: 1,
+        explanation: "NU didirikan untuk mempertahankan ajaran Islam Ahlussunnah wal Jama'ah yang bermadzhab serta membentuk Komite Hijaz untuk menghadap Raja Ibnu Saud di Makkah."
+      },
+      {
+        id: 6, kisiNo: "PG 6", type: "PG", element: "Sejarah NU", level: "C1",
+        materi: "Memahami sejarah singkat Jam'iyah Nahdlatul Ulama",
+        indicator: "Menyebutkan Rais Akbar pertama NU",
+        prompt: "Tokoh ulama yang dipercaya menjabat sebagai <strong>Rais Akbar</strong> (pemimpin tertinggi) pertama dalam struktur Pengurus Besar Nahdlatul Ulama adalah ....",
+        options: [
+          "KH. Abdul Wahab Hasbullah",
+          "KH. Hasan Gipo",
+          "KH. Hasyim Asy'ari",
+          "KH. Ridwan Abdullah"
+        ],
+        answer: 2,
+        explanation: "Hadratussyaikh KH. Hasyim Asy'ari menjabat sebagai Rais Akbar pertama PBNU, sedangkan KH. Hasan Gipo sebagai Ketua Tanfidziyah pertama."
+      },
+      {
+        id: 7, kisiNo: "PG 7", type: "PG", element: "Sejarah NU", level: "C1",
+        materi: "Lambang Nahdlatul Ulama dan artinya",
+        indicator: "Memahami makna warna hijau pada lambang NU",
+        prompt: "Warna dasar hijau pada lambang Nahdlatul Ulama melambangkan ....",
+        options: [
+          "Keberanian melawan penjajah",
+          "Kesuburan tanah air dan keteduhan agama Islam",
+          "Kesucian hati para santri",
+          "Kekayaan harta benda"
+        ],
+        answer: 1,
+        explanation: "Warna dasar hijau melambangkan kesuburan tanah air Indonesia serta keteduhan, kedamaian, dan kesejahteraan ajaran Islam."
+      },
+      {
+        id: 8, kisiNo: "PG 8", type: "PG", element: "Sejarah NU", level: "C2",
+        materi: "Lambang Nahdlatul Ulama dan artinya",
+        indicator: "Menentukan arti tali/tambang pada lambang NU",
+        prompt: "Gambar tali tambang yang melingkari bola dunia pada lambang NU memiliki makna ....",
+        options: [
+          "Perpecahan antarumat manusia",
+          "Persaudaraan (ukhuwah) yang kokoh berpegang teguh pada tali agama Allah",
+          "Batas wilayah negara Indonesia",
+          "Hiasan agar lambang terlihat indah"
+        ],
+        answer: 1,
+        explanation: "Tali tambang melambangkan ukhuwah (persaudaraan) yang kokoh sesuai firman Allah QS. Ali Imran ayat 103: 'Wa'tashimu bihablillahi jami'an wala tafarraqu'."
+      },
+      {
+        id: 9, kisiNo: "PG 9", type: "PG", element: "Sejarah NU", level: "C1",
+        materi: "Lambang Nahdlatul Ulama dan artinya",
+        indicator: "Menyebutkan pencipta lambang NU",
+        prompt: "Ulama asal Surabaya yang menciptakan dan melukis lambang Nahdlatul Ulama melalui hasil salat istikharah adalah ....",
+        options: [
+          "KH. Ridwan Abdullah",
+          "KH. Mas Alwi Abdul Aziz",
+          "KH. Bisri Syansuri",
+          "KH. Wahid Hasyim"
+        ],
+        answer: 0,
+        explanation: "Pencipta lambang Nahdlatul Ulama adalah KH. Ridwan Abdullah dari Surabaya."
+      },
+      {
+        id: 10, kisiNo: "PG 10", type: "PG", element: "Sejarah NU", level: "C2",
+        materi: "Lambang Nahdlatul Ulama dan artinya",
+        indicator: "Menjelaskan makna bola dunia pada lambang NU",
+        prompt: "Gambar bola dunia yang berada di tengah-tengah lambang Nahdlatul Ulama mengandung arti bahwa ....",
+        options: [
+          "Umat Islam hanya memikirkan kehidupan dunia saja",
+          "Bumi adalah tempat manusia hidup, berjuang, dan beramal untuk mencari bekal akhirat",
+          "NU hanya berdiri di negara-negara Timur Tengah",
+          "Dunia ini akan kekal selamanya"
+        ],
+        answer: 1,
+        explanation: "Bola dunia melambangkan tempat manusia hidup, berjuang, dan beramal saleh sebagai bekal menuju kehidupan akhirat yang abadi."
+      },
+      {
+        id: 11, kisiNo: "PG 11", type: "PG", element: "Sejarah NU", level: "C1",
+        materi: "Lambang Nahdlatul Ulama dan artinya",
+        indicator: "Menyebutkan jumlah untaian tambang",
+        prompt: "Jumlah untaian tali tambang yang melingkari bola dunia pada lambang Nahdlatul Ulama berjumlah ....",
+        options: [
+          "25 untaian",
+          "33 untaian",
+          "66 untaian",
+          "99 untaian"
+        ],
+        answer: 3,
+        explanation: "Jumlah untaian tali tambang pada lambang NU ada 99 untaian yang melambangkan 99 nama baik Allah SWT (Asmaul Husna)."
+      },
+      {
+        id: 12, kisiNo: "PG 12", type: "PG", element: "Sejarah NU", level: "C1",
+        materi: "Lambang Nahdlatul Ulama dan artinya",
+        indicator: "Menentukan tulisan Arab pada lambang NU",
+        prompt: "Tulisan huruf Arab yang melintang di bagian tengah bola dunia pada lambang NU berbunyi ....",
+        options: [
+          "<span class='arab-text text-lg'>أَهْلُ السُّنَّةِ وَالْجَمَاعَةِ</span> (Ahlussunnah wal Jama'ah)",
+          "<span class='arab-text text-lg'>نَهْضَةُ الْعُلَمَاءِ</span> (Nahdlatul Ulama)",
+          "<span class='arab-text text-lg'>حُبُّ الْوَطَنِ</span> (Hubbul Wathan)",
+          "<span class='arab-text text-lg'>لَا إِلٰهَ إِلَّا اللّٰهُ</span> (La ilaha illallah)"
+        ],
+        answer: 1,
+        explanation: "Tulisan Arab yang melintang di tengah lambang NU berbunyi 'Nahdlatul Ulama' (<span class='arab-text'>نَهْضَةُ الْعُلَمَاءِ</span>)."
+      },
+      {
+        id: 13, kisiNo: "PG 13", type: "PG", element: "Aqidah NU", level: "C2",
+        materi: "Aqaid 50 (seket), Akidah Ahlussunah Waljama'ah",
+        indicator: "Menentukan hukum mempelajari Aqaid 50 (seket)",
+        prompt: "Hukum mempelajari <strong>Aqaid 50 (Aqaid Seket)</strong> bagi setiap orang Islam yang sudah baligh dan berakal (mukallaf) adalah ....",
+        options: [
+          "Sunnah muakkad",
+          "Fardhu 'Ain (wajib bagi setiap individu)",
+          "Fardhu Kifayah",
+          "Mubah (boleh dilakukan boleh tidak)"
+        ],
+        answer: 1,
+        explanation: "Mempelajari dasar-dasar tauhid dalam Aqaid 50 hukumnya Fardhu 'Ain bagi setiap muslim mukallaf agar imannya sah dan benar."
+      },
+      {
+        id: 14, kisiNo: "PG 14", type: "PG", element: "Aqidah NU", level: "C2",
+        materi: "Aqaid 50 (seket), Akidah Ahlussunah Waljama'ah",
+        indicator: "Mengaitkan sifat wajib Allah dengan contoh",
+        prompt: "Terciptanya langit, bumi, matahari, dan seluruh alam semesta yang berjalan sangat teratur membuktikan bahwa Allah SWT memiliki sifat wajib ....",
+        options: [
+          "Fana' (Rusak)",
+          "Wujud (Ada) dan Qudrah (Berkuasa)",
+          "'Ajzun (Lemah)",
+          "Huduts (Baru)"
+        ],
+        answer: 1,
+        explanation: "Adanya alam semesta yang teratur merupakan bukti nyata bahwa Allah SWT itu Wujud (Ada), Qudrah (Berkuasa), dan Iradah (Berkehendak)."
+      },
+      {
+        id: 15, kisiNo: "PG 15", type: "PG", element: "Aqidah NU", level: "C2",
+        materi: "Aqaid 50 (seket), Akidah Ahlussunah Waljama'ah",
+        indicator: "Mengaitkan sifat wajib Rasul dengan contoh",
+        prompt: "Nabi Muhammad SAW sejak kecil terkenal dengan gelar <em>Al-Amin</em> dan selalu berkata benar dalam menyampaikan ajaran Islam. Hal ini menunjukkan sifat wajib Rasul yaitu ....",
+        options: [
+          "Shiddiq (Jujur / Benar)",
+          "Tabligh (Menyampaikan)",
+          "Fathanah (Cerdas)",
+          "Baladah (Bodoh)"
+        ],
+        answer: 0,
+        explanation: "Shiddiq artinya jujur atau benar. Seorang Rasul selalu benar dalam ucapan dan perbuatannya."
+      },
+      {
+        id: 16, kisiNo: "PG 16", type: "PG", element: "Aqidah NU", level: "C1",
+        materi: "Aqaid 50 (seket), Akidah Ahlussunah Waljama'ah",
+        indicator: "Menentukan sifat mustahil bagi Allah",
+        prompt: "Berikut ini yang merupakan pasangan <strong>sifat mustahil</strong> bagi Allah SWT beserta artinya yang benar adalah ....",
+        options: [
+          "Baqa' artinya Kekal",
+          "Qiyamuhu binafsihi artinya Berdiri sendiri",
+          "'Adam artinya Tiada / Tidak ada",
+          "Wahdaniyah artinya Maha Esa"
+        ],
+        answer: 2,
+        explanation: "'Adam artinya tiada (kebalikan dari Wujud), yang merupakan sifat mustahil bagi Allah SWT. Sedangkan Baqa', Qiyamuhu binafsihi, dan Wahdaniyah adalah sifat wajib."
+      },
+      {
+        id: 17, kisiNo: "PG 17", type: "PG", element: "Aqidah NU", level: "C1",
+        materi: "Aqaid 50 (seket), Akidah Ahlussunah Waljama'ah",
+        indicator: "Menyebutkan lanjutan sifat jaiz Allah",
+        prompt: "Sifat jaiz bagi Allah SWT hanya ada satu, yaitu berbunyi <em>Fi'lu kulli mumkinin au ....</em>",
+        options: [
+          "Wujuduhu",
+          "Tarkuhu",
+          "Baqauhu",
+          "Kalamuhu"
+        ],
+        answer: 1,
+        explanation: "Bunyi lengkap sifat jaiz Allah SWT adalah 'Fi'lu kulli mumkinin au tarkuhu' yang artinya Allah berwenang melakukan segala sesuatu yang mungkin atau meninggalkannya."
+      },
+      {
+        id: 18, kisiNo: "PG 18", type: "PG", element: "Aqidah NU", level: "C2",
+        materi: "Aqaid 50 (seket), Akidah Ahlussunah Waljama'ah",
+        indicator: "Menentukan sifat jaiz Rasul",
+        prompt: "Para nabi dan rasul juga merasakan lapar, haus, lelah, tidur, dan sakit ringan sebagaimana manusia pada umumnya. Sifat ini disebut sifat jaiz Rasul, yaitu ....",
+        options: [
+          "A'radhul Basyariyyah",
+          "Mukhalafatu lil hawaditsi",
+          "Ma'shum",
+          "I'jaz"
+        ],
+        answer: 0,
+        explanation: "Sifat jaiz bagi Rasul adalah A'radhul Basyariyyah, yaitu sifat-sifat kemanusiaan yang tidak mengurangi derajat kerasulannya."
+      },
+      {
+        id: 19, kisiNo: "PG 19", type: "PG", element: "Organisasi NU", level: "C1",
+        materi: "Syubbanul Wathan dan Shalawat Nahdliyah",
+        indicator: "Menyebutkan pencipta Mars Syubbanul Wathan",
+        prompt: "Lagu perjuangan <strong>Mars Syubbanul Wathan (Ya Lal Wathan)</strong> diciptakan oleh seorang ulama pendiri NU yaitu ....",
+        options: [
+          "KH. Hasan Abdul Wafi",
+          "KH. Abdul Wahab Hasbullah",
+          "KH. Hasyim Asy'ari",
+          "KH. Achmad Siddiq"
+        ],
+        answer: 1,
+        explanation: "Mars Syubbanul Wathan (Ya Lal Wathan) diciptakan oleh KH. Abdul Wahab Hasbullah."
+      },
+      {
+        id: 20, kisiNo: "PG 20", type: "PG", element: "Organisasi NU", level: "C2",
+        materi: "Syubbanul Wathan dan Shalawat Nahdliyah",
+        indicator: "Menentukan nilai Mars Syubbanul Wathan",
+        prompt: "Nilai luhur utama yang ditanamkan dalam lagu <em>Mars Syubbanul Wathan</em> kepada para santri dan pelajar NU adalah ....",
+        options: [
+          "Semangat cinta tanah air dan membela bangsa Indonesia",
+          "Keinginan untuk hidup mewah di luar negeri",
+          "Rasa malas belajar dan bekerja keras",
+          "Sikap memusuhi budaya bangsa sendiri"
+        ],
+        answer: 0,
+        explanation: "Mars Syubbanul Wathan menanamkan nilai nasionalisme dan cinta tanah air (Hubbul Wathan minal Iman) sebagai bagian dari keimanan."
+      },
+      {
+        id: 21, kisiNo: "PG 21", type: "PG", element: "Organisasi NU", level: "C1",
+        materi: "Syubbanul Wathan dan Shalawat Nahdliyah",
+        indicator: "Menentukan tahun penciptaan Mars Syubbanul Wathan",
+        prompt: "Syair lagu <em>Mars Syubbanul Wathan</em> diciptakan oleh KH. Abdul Wahab Hasbullah pada tahun ....",
+        options: [
+          "1926 M",
+          "1934 M",
+          "1945 M",
+          "1950 M"
+        ],
+        answer: 1,
+        explanation: "Syair Ya Lal Wathan (Syubbanul Wathan) diciptakan oleh KH. Abdul Wahab Hasbullah pada tahun 1934 M sebagai lagu penyemangat pemuda cinta tanah air."
+      },
+      {
+        id: 22, kisiNo: "PG 22", type: "PG", element: "Organisasi NU", level: "C1",
+        materi: "Syubbanul Wathan dan Shalawat Nahdliyah",
+        indicator: "Menyebutkan pencipta Shalawat Nahdliyah",
+        prompt: "Ulama pengasuh Pondok Pesantren Nurul Jadid Paiton Probolinggo yang menciptakan <strong>Shalawat Nahdliyah</strong> adalah ....",
+        options: [
+          "KH. Hasan Abdul Wafi",
+          "KH. Abdul Wahab Hasbullah",
+          "KH. Maimoen Zubair",
+          "KH. Sahal Mahfudz"
+        ],
+        answer: 0,
+        explanation: "Shalawat Nahdliyah diciptakan oleh KH. Hasan Abdul Wafi."
+      },
+      {
+        id: 23, kisiNo: "PG 23", type: "PG", element: "Organisasi NU", level: "C2",
+        materi: "Syubbanul Wathan dan Shalawat Nahdliyah",
+        indicator: "Memahami arti kalimat Mars Syubbanul Wathan",
+        prompt: "Arti dari penggalan syair <em>\"Hubbul Wathan minal Iman\"</em> dalam Mars Syubbanul Wathan adalah ....",
+        options: [
+          "Menuntut ilmu itu wajib bagi muslim",
+          "Cinta tanah air adalah sebagian dari iman",
+          "Kebersihan adalah sebagian dari iman",
+          "Persatuan membawa kekuatan bangsa"
+        ],
+        answer: 1,
+        explanation: "'Hubbul Wathan minal Iman' artinya Cinta tanah air adalah sebagian dari iman."
+      },
+      {
+        id: 24, kisiNo: "PG 24", type: "PG", element: "Organisasi NU", level: "C2",
+        materi: "Syubbanul Wathan dan Shalawat Nahdliyah",
+        indicator: "Menentukan arti lirik Shalawat Nahdliyah",
+        prompt: "Dalam Shalawat Nahdliyah terdapat doa <em>\"Sholatan turaghghibu wa tunassyithu...\"</em> yang bermakna memohon shalawat agar warga NU diberi semangat untuk ....",
+        options: [
+          "Menggiatkan dan memperjuangkan Jam'iyah Nahdlatul Ulama",
+          "Mengumpulkan harta kekayaan sebanyak-banyaknya",
+          "Meninggalkan kegiatan pengajian di masjid",
+          "Berpergian jauh tanpa tujuan yang jelas"
+        ],
+        answer: 0,
+        explanation: "'Turaghghibu wa tunassyithu' artinya memberikan rasa gemar dan semangat dalam menggiatkan serta memperjuangkan Jam'iyah Nahdlatul Ulama."
+      },
+      {
+        id: 25, kisiNo: "PG 25", type: "PG", element: "Sejarah NU", level: "C1",
+        materi: "Hadratussyaikh K. H. Hasyim Asy'ari",
+        indicator: "Menentukan tanggal lahir KH. Hasyim Asy'ari",
+        prompt: "Hadratussyaikh KH. Hasyim Asy'ari lahir di Desa Gedang, Jombang, Jawa Timur pada tanggal ....",
+        options: [
+          "14 Februari 1871 M / 24 Dzulqa'dah 1287 H",
+          "31 Januari 1926 M / 16 Rajab 1344 H",
+          "17 Agustus 1945 M / 9 Ramadhan 1364 H",
+          "2 Mei 1889 M / 2 Ramadhan 1306 H"
+        ],
+        answer: 0,
+        explanation: "KH. Hasyim Asy'ari lahir pada hari Selasa Kliwon, 14 Februari 1871 M (24 Dzulqa'dah 1287 H) di Gedang, Jombang."
+      },
+      {
+        id: 26, kisiNo: "PG 26", type: "PG", element: "Sejarah NU", level: "C1",
+        materi: "Hadratussyaikh K. H. Hasyim Asy'ari",
+        indicator: "Menentukan nama pesantren KH. Hasyim Asy'ari",
+        prompt: "Pondok pesantren besar di Jombang yang didirikan oleh KH. Hasyim Asy'ari pada tahun 1899 M bernama ....",
+        options: [
+          "Pondok Pesantren Lirboyo",
+          "Pondok Pesantren Tebuireng",
+          "Pondok Pesantren Tambakberas",
+          "Pondok Pesantren Krapyak"
+        ],
+        answer: 1,
+        explanation: "KH. Hasyim Asy'ari mendirikan Pondok Pesantren Tebuireng di Kabupaten Jombang pada tahun 1899 M."
+      },
+      {
+        id: 27, kisiNo: "PG 27", type: "PG", element: "Sejarah NU", level: "C1",
+        materi: "Hadratussyaikh K. H. Hasyim Asy'ari",
+        indicator: "Menentukan karya kitab KH. Hasyim Asy'ari",
+        prompt: "Berikut ini yang merupakan kitab karangan Hadratussyaikh KH. Hasyim Asy'ari yang sangat terkenal di kalangan pesantren adalah ....",
+        options: [
+          "Safinatun Najah",
+          "Adabul 'Alim wal Muta'allim",
+          "Aqidatul Awam",
+          "Ta'limul Muta'allim"
+        ],
+        answer: 1,
+        explanation: "Kitab 'Adabul 'Alim wal Muta'allim' adalah karya monumental KH. Hasyim Asy'ari. (Ta'limul Muta'allim dikarang Syekh Az-Zarnuji)."
+      },
+      {
+        id: 28, kisiNo: "PG 28", type: "PG", element: "Sejarah NU", level: "C1",
+        materi: "Hadratussyaikh K. H. Hasyim Asy'ari",
+        indicator: "Menyebutkan posisi KH. Hasyim Asy'ari di NU",
+        prompt: "Gelar kehormatan sekaligus jabatan tertinggi di Nahdlatul Ulama yang hanya pernah disandang oleh KH. Hasyim Asy'ari adalah ....",
+        options: [
+          "Katib 'Am",
+          "Rais Akbar",
+          "Ketua Tanfidziyah",
+          "Mustasyar"
+        ],
+        answer: 1,
+        explanation: "Jabatan Rais Akbar hanya disandang oleh KH. Hasyim Asy'ari. Setelah beliau wafat, jabatan tertinggi NU disebut Rais 'Aam."
+      },
+      {
+        id: 29, kisiNo: "PG 29", type: "PG", element: "Sejarah NU", level: "C2",
+        materi: "Hadratussyaikh K. H. Hasyim Asy'ari",
+        indicator: "Menjelaskan fatwa KH. Hasyim Asy'ari tentang Seikerei",
+        prompt: "Pada masa penjajahan Jepang, KH. Hasyim Asy'ari dipenjara karena mengeluarkan fatwa yang mengharamkan upacara <strong>Seikerei</strong>, yaitu ....",
+        options: [
+          "Upacara bendera setiap hari Senin di sekolah",
+          "Membungkukkan badan ke arah timur (matahari terbit) untuk menghormati Kaisar Jepang",
+          "Kerja bakti membersihkan lingkungan pesantren",
+          "Belajar bahasa Jepang di madrasah"
+        ],
+        answer: 1,
+        explanation: "KH. Hasyim Asy'ari mengharamkan Seikerei (membungkuk ke arah matahari terbit/Kaisar Jepang) karena menyerupai gerakan rukuk salat dan termasuk perbuatan syirik."
+      },
+      {
+        id: 30, kisiNo: "PG 30", type: "PG", element: "Sejarah NU", level: "C2",
+        materi: "Hadratussyaikh K. H. Hasyim Asy'ari",
+        indicator: "Menentukan isi kitab Adabul 'Alim wal Muta'allim",
+        prompt: "Kitab <em>Adabul 'Alim wal Muta'allim</em> karya KH. Hasyim Asy'ari berisi penjelasan tentang ....",
+        options: [
+          "Tata cara jual beli dan perdagangan di pasar",
+          "Etika, akhlak, dan tata krama seorang guru (ulama) dan murid dalam menuntut ilmu",
+          "Sejarah kerajaan-kerajaan Islam di Nusantara",
+          "Tata cara pembagian harta warisan"
+        ],
+        answer: 1,
+        explanation: "Adabul 'Alim wal Muta'allim membahas adab/etika seorang pendidik ('alim) dan peserta didik (muta'allim) dalam proses belajar mengajar."
+      },
+
+      // ==================== BAGIAN B: PILIHAN GANDA KOMPLEKS (31 - 35) ====================
+      {
+        id: 31, kisiNo: "PGK 31", type: "PGK", element: "Ajaran NU", level: "C2",
+        materi: "Memahami sejarah singkat Jam'iyah Nahdlatul Ulama",
+        indicator: "Menentukan prinsip keagamaan NU",
+        prompt: "Pilihlah <strong>3 (tiga)</strong> jawaban yang benar! Berikut ini yang termasuk prinsip sikap kemasyarakatan dan keagamaan Nahdlatul Ulama (Aswaja) adalah ....",
+        options: [
+          "Tawassuth (sikap tengah-tengah / moderat)",
+          "Tawazun (sikap seimbang dalam segala hal)",
+          "Tasamuh (sikap toleran dan saling menghargai)",
+          "Tatharruf (sikap ekstrem dan memaksakan kehendak)"
+        ],
+        answers: [0, 1, 2],
+        explanation: "Prinsip sikap kemasyarakatan NU adalah Tawassuth (moderat), Tawazun (seimbang), Tasamuh (toleran), dan I'tidal (tegak lurus/adil). Tatharruf (ekstrem) bukan ajaran NU."
+      },
+      {
+        id: 32, kisiNo: "PGK 32", type: "PGK", element: "Sejarah NU", level: "C1",
+        materi: "Lambang Nahdlatul Ulama dan artinya",
+        indicator: "Menentukan empat imam madzhab",
+        prompt: "Pilihlah <strong>3 (tiga)</strong> jawaban yang benar! Empat bintang di bagian bawah garis khatulistiwa pada lambang NU melambangkan empat imam madzhab fiqih, di antaranya adalah ....",
+        options: [
+          "Imam Hanafi",
+          "Imam Maliki",
+          "Imam Syafi'i",
+          "Imam Al-Bukhari"
+        ],
+        answers: [0, 1, 2],
+        explanation: "Empat imam madzhab fiqih yang diikuti NU adalah Imam Hanafi, Imam Maliki, Imam Syafi'i, dan Imam Hambali. (Imam Al-Bukhari adalah ulama ahli hadits)."
+      },
+      {
+        id: 33, kisiNo: "PGK 33", type: "PGK", element: "Aqidah NU", level: "C3",
+        materi: "Aqaid 50 (seket), Akidah Ahlussunah Waljama'ah",
+        indicator: "Menyesuaikan pasangan sifat wajib Allah",
+        prompt: "Pilihlah <strong>3 (tiga)</strong> pasangan sifat wajib bagi Allah SWT dan artinya yang tepat di bawah ini!",
+        options: [
+          "Qidam = Terdahulu (tidak ada permulaan)",
+          "Baqa' = Kekal (tidak akan rusak/binasa)",
+          "Wahdaniyah = Maha Esa (Tunggal)",
+          "Hayat = Maha Mendengar"
+        ],
+        answers: [0, 1, 2],
+        explanation: "Qidam = Terdahulu, Baqa' = Kekal, Wahdaniyah = Maha Esa. Sedangkan Hayat artinya Maha Hidup (Maha Mendengar adalah Sama')."
+      },
+      {
+        id: 34, kisiNo: "PGK 34", type: "PGK", element: "Organisasi NU", level: "C1",
+        materi: "Syubbanul Wathan dan Shalawat Nahdliyah",
+        indicator: "Menentukan lirik Mars Syubbanul Wathan",
+        prompt: "Pilihlah <strong>3 (tiga)</strong> potongan lirik yang benar dari lagu <em>Mars Syubbanul Wathan</em>!",
+        options: [
+          "Ya Lal Wathan Ya Lal Wathan Ya Lal Wathan",
+          "Hubbul Wathan minal Iman",
+          "Wala Takun minal Hirman",
+          "Allahumma Sholli 'ala Sayyidina Muhammad"
+        ],
+        answers: [0, 1, 2],
+        explanation: "Lirik Ya Lal Wathan, Hubbul Wathan minal Iman, dan Wala Takun minal Hirman adalah lirik Mars Syubbanul Wathan. Pilihan keempat adalah lirik Shalawat Nahdliyah."
+      },
+      {
+        id: 35, kisiNo: "PGK 35", type: "PGK", element: "Sejarah NU", level: "C1",
+        materi: "Hadratussyaikh K. H. Hasyim Asy'ari",
+        indicator: "Menentukan nama putra-putri KH. Hasyim Asy'ari",
+        prompt: "Pilihlah <strong>2 (dua)</strong> nama putra-putri kandung dari Hadratussyaikh KH. Hasyim Asy'ari di bawah ini!",
+        options: [
+          "KH. Abdul Wahid Hasyim",
+          "Nyai Khoiriyah Hasyim",
+          "KH. Abdul Wahab Hasbullah",
+          "KH. Bisri Syansuri"
+        ],
+        answers: [0, 1],
+        explanation: "KH. Abdul Wahid Hasyim (ayah Gus Dur) dan Nyai Khoiriyah Hasyim adalah putra-putri KH. Hasyim Asy'ari. Sedangkan KH. Wahab Hasbullah dan KH. Bisri Syansuri adalah sahabat/murid beliau."
+      },
+
+      // ==================== BAGIAN C: ISIAN SINGKAT (36 - 45 / Isian 1 - 10) ====================
+      {
+        id: 36, kisiNo: "Isian 1", type: "ISIAN", element: "Sejarah NU", level: "C1",
+        materi: "Memahami sejarah singkat Jam'iyah Nahdlatul Ulama",
+        indicator: "Menyebutkan nama pelopor berdirinya NU",
+        prompt: "Ulama asal Tambakberas Jombang yang menjadi penggerak, penggagas, sekaligus pelopor utama berdirinya Nahdlatul Ulama adalah ....",
+        acceptedAnswers: ["kh abdul wahab hasbullah", "abdul wahab hasbullah", "wahab hasbullah", "kiai wahab hasbullah", "kh. abdul wahab hasbullah", "kh wahab hasbullah"],
+        displayAnswer: "KH. Abdul Wahab Hasbullah",
+        explanation: "KH. Abdul Wahab Hasbullah adalah motor penggerak dan pelopor utama berdirinya NU (sebelumnya beliau mendirikan Nahdlatul Wathan dan Taswirul Afkar)."
+      },
+      {
+        id: 37, kisiNo: "Isian 2", type: "ISIAN", element: "Sejarah NU", level: "C1",
+        materi: "Memahami sejarah singkat Jam'iyah Nahdlatul Ulama",
+        indicator: "Menyebutkan nama kelompok yang pernah merencanakan membongkar makam Rasulullah SAW",
+        prompt: "Nama kelompok/faham penguasa Hijaz pada tahun 1924–1925 yang berencana membongkar makam Rasulullah SAW di Madinah adalah kelompok ....",
+        acceptedAnswers: ["wahabi", "kaum wahabi", "faham wahabi", "ibnu saud", "raja ibnu saud"],
+        displayAnswer: "Wahabi (Penguasa Hijaz Raja Ibnu Saud)",
+        explanation: "Kelompok Wahabi yang berkuasa di Hijaz saat itu berencana melarang bermadzhab dan membongkar makam Rasulullah SAW serta para sahabat."
+      },
+      {
+        id: 38, kisiNo: "Isian 3", type: "ISIAN", element: "Organisasi NU", level: "C2",
+        materi: "Lambang Nahdlatul Ulama dan artinya",
+        indicator: "Mengidentifikasi makna bintang besar pada lambang NU",
+        prompt: "Satu bintang berukuran paling besar yang terletak di bagian tengah atas pada lambang Nahdlatul Ulama melambangkan ....",
+        acceptedAnswers: ["nabi muhammad", "nabi muhammad saw", "rasulullah", "rasulullah saw", "muhammad saw"],
+        displayAnswer: "Nabi Muhammad SAW",
+        explanation: "Bintang besar di tengah atas melambangkan kepemimpinan Nabi Muhammad SAW sebagai panutan utama umat Islam."
+      },
+      {
+        id: 39, kisiNo: "Isian 4", type: "ISIAN", element: "Organisasi NU", level: "C2",
+        materi: "Lambang Nahdlatul Ulama dan artinya",
+        indicator: "Menyebutkan makna 4 bintang di atas garis khatulistiwa",
+        prompt: "Empat bintang yang terletak di sebelah kanan dan kiri bintang besar (di atas garis khatulistiwa) pada lambang NU melambangkan ....",
+        acceptedAnswers: ["khulafaur rasyidin", "khulafaurrasyidin", "empat sahabat nabi", "4 sahabat nabi", "sahabat khulafaur rasyidin"],
+        displayAnswer: "Khulafaur Rasyidin (Abu Bakar, Umar, Utsman, dan Ali)",
+        explanation: "Empat bintang di atas garis khatulistiwa melambangkan empat Khulafaur Rasyidin: Abu Bakar Ash-Shiddiq, Umar bin Khattab, Utsman bin Affan, dan Ali bin Abi Thalib."
+      },
+      {
+        id: 40, kisiNo: "Isian 5", type: "ISIAN", element: "Aqidah NU", level: "C1",
+        materi: "Aqaid 50 (seket), Akidah Ahlussunah Waljama'ah",
+        indicator: "Menyebutkan jumlah sifat wajib Allah",
+        prompt: "Dalam ajaran Aqaid 50 (Aqaid Seket), jumlah sifat wajib bagi Allah SWT yang wajib diketahui oleh setiap mukallaf ada .... sifat.",
+        acceptedAnswers: ["20", "dua puluh"],
+        displayAnswer: "20 (Dua Puluh)",
+        explanation: "Aqaid 50 terdiri dari 20 sifat wajib Allah, 20 sifat mustahil Allah, 1 sifat jaiz Allah (41) ditambah 4 sifat wajib Rasul, 4 sifat mustahil Rasul, dan 1 sifat jaiz Rasul (9) = 50."
+      },
+      {
+        id: 41, kisiNo: "Isian 6", type: "ISIAN", element: "Aqidah NU", level: "C1",
+        materi: "Aqaid 50 (seket), Akidah Ahlussunah Waljama'ah",
+        indicator: "Memberikan contoh nama Allah bersifat terdahulu",
+        prompt: "Sifat wajib bagi Allah SWT yang memiliki arti <em>Terdahulu</em> (tidak ada permulaan bagi keberadaan-Nya) adalah ....",
+        acceptedAnswers: ["qidam", "al-qidam", "al qidam"],
+        displayAnswer: "Qidam",
+        explanation: "Qidam artinya Terdahulu. Allah SWT ada lebih dahulu sebelum segala makhluk diciptakan tanpa ada permulaan."
+      },
+      {
+        id: 42, kisiNo: "Isian 7", type: "ISIAN", element: "Organisasi NU", level: "C2",
+        materi: "Syubbanul Wathan dan Shalawat Nahdliyah",
+        indicator: "Menyebutkan jajaran yang wajib menyanyikan mars Syubbanul Wathan",
+        prompt: "Mars Syubbanul Wathan wajib dinyanyikan dalam setiap kegiatan resmi oleh seluruh pengurus, badan otonom, pelajar, dan ....",
+        acceptedAnswers: ["warga nu", "nahdliyin", "umat nu", "anggota nu", "seluruh warga nu", "santri nu"],
+        displayAnswer: "Warga NU (Nahdliyin)",
+        explanation: "Mars Syubbanul Wathan wajib dinyanyikan oleh seluruh jajaran pengurus, badan otonom (IPNU-IPPNU, Ansor, Fatayat, Muslimat), pelajar madrasah, dan warga NU."
+      },
+      {
+        id: 43, kisiNo: "Isian 8", type: "ISIAN", element: "Organisasi NU", level: "C1",
+        materi: "Syubbanul Wathan dan Shalawat Nahdliyah",
+        indicator: "Menentukan tahun penetapan mars Syubbanul Wathan sebagai lagu wajib",
+        prompt: "Syair lagu <em>Ya Lal Wathan (Mars Syubbanul Wathan)</em> dikumandangkan dan ditetapkan sebagai lagu penyemangat/wajib pemuda sejak tahun ....",
+        acceptedAnswers: ["1934", "1934 m"],
+        displayAnswer: "1934",
+        explanation: "Syair Ya Lal Wathan diciptakan dan dikumandangkan sejak tahun 1934 M oleh KH. Abdul Wahab Hasbullah."
+      },
+      {
+        id: 44, kisiNo: "Isian 9", type: "ISIAN", element: "Sejarah NU", level: "C1",
+        materi: "Hadratussyaikh K. H. Hasyim Asy'ari",
+        indicator: "Menuliskan nama ayah KH. Hasyim Asy'ari",
+        prompt: "Nama ayah kandung dari Hadratussyaikh KH. Hasyim Asy'ari (pengasuh Pesantren Keras Jombang) adalah ....",
+        acceptedAnswers: ["kiai asy'ari", "kh asy'ari", "asy'ari", "kyai asy'ari", "kiai asyari", "asyari"],
+        displayAnswer: "Kiai Asy'ari",
+        explanation: "Ayah KH. Hasyim Asy'ari bernama Kiai Asy'ari, sedangkan ibunya bernama Nyai Halimah."
+      },
+      {
+        id: 45, kisiNo: "Isian 10", type: "ISIAN", element: "Sejarah NU", level: "C1",
+        materi: "Hadratussyaikh K. H. Hasyim Asy'ari",
+        indicator: "Menuliskan nama guru KH. Hasyim Asy'ari dari Termas",
+        prompt: "Ulama besar asal Termas (Pacitan, Jawa Timur) yang menjadi guru kesayangan KH. Hasyim Asy'ari saat belajar di Makkah adalah ....",
+        acceptedAnswers: ["syekh mahfudz at-tarmasi", "syekh mahfudz", "mahfudz at-tarmasi", "syekh mahfudz termas", "kiai mahfudz termas", "syekh mahfudz at tarmasi"],
+        displayAnswer: "Syekh Mahfudz at-Tarmasi",
+        explanation: "Syekh Mahfudz at-Tarmasi (asal Termas, Pacitan) adalah guru besar KH. Hasyim Asy'ari di Makkah yang memberikan ijazah kitab Shahih Bukhari."
+      },
+
+      // ==================== BAGIAN D: URAIAN / ESSAY (46 - 50 / Uraian 1 - 5) ====================
+      {
+        id: 46, kisiNo: "Uraian 1", type: "URAIAN", element: "Sejarah NU", level: "C2",
+        materi: "Memahami sejarah singkat Jam'iyah Nahdlatul Ulama",
+        indicator: "Menjelaskan tugas utama Komite Hijaz dalam menemui Raja Ibnu Saud",
+        prompt: "Jelaskan 2 (dua) tugas utama <strong>Komite Hijaz</strong> yang diutus oleh para ulama NU untuk menemui Raja Ibnu Saud di Makkah!",
+        rubric: "1) Memohon kepada Raja Ibnu Saud agar memberikan kebebasan menjalankan ibadah sesuai ajaran empat madzhab (Hanafi, Maliki, Syafi'i, dan Hambali) di tanah Hijaz (Makkah-Madinah). 2) Memohon agar situs-situs bersejarah Islam, terutama makam Rasulullah SAW dan para sahabat, tidak dibongkar/dirusak."
+      },
+      {
+        id: 47, kisiNo: "Uraian 2", type: "URAIAN", element: "Organisasi NU", level: "C2",
+        materi: "Lambang Nahdlatul Ulama dan artinya",
+        indicator: "Menyebutkan serta menjelaskan arti 3 lambang dalam NU",
+        prompt: "Sebutkan <strong>3 (tiga) unsur gambar</strong> yang terdapat pada lambang Nahdlatul Ulama beserta artinya masing-masing!",
+        rubric: "Contoh 3 unsur lambang NU dan artinya: 1) Bola dunia: tempat manusia hidup, berjuang, dan beramal untuk mencari bekal akhirat. 2) Tali tambang (99 untaian): persaudaraan (ukhuwah) yang kokoh berpegang pada agama Allah dan 99 Asmaul Husna. 3) Sembilan bintang: 1 bintang besar di atas melambangkan Nabi Muhammad SAW, 4 bintang di atas garis khatulistiwa melambangkan Khulafaur Rasyidin, dan 4 bintang di bawah melambangkan 4 Imam Madzhab."
+      },
+      {
+        id: 48, kisiNo: "Uraian 3", type: "URAIAN", element: "Aqidah NU", level: "C1",
+        materi: "Aqaid 50 (seket), Akidah Ahlussunah Waljama'ah",
+        indicator: "Menyebutkan sifat mustahil Rasul (khianat, kitman, baladah, kizzib)",
+        prompt: "Sebutkan <strong>4 (empat) sifat mustahil bagi Rasul</strong> beserta artinya dengan benar!",
+        rubric: "Empat sifat mustahil bagi Rasul: 1) Kizzib = Bohong / Dusta (kebalikan dari Shiddiq). 2) Khianat = Tidak dapat dipercaya / Ingkar janji (kebalikan dari Amanah). 3) Kitman = Menyembunyikan wahyu (kebalikan dari Tabligh). 4) Baladah = Bodoh (kebalikan dari Fathanah)."
+      },
+      {
+        id: 49, kisiNo: "Uraian 4", type: "URAIAN", element: "Organisasi NU", level: "C2",
+        materi: "Syubbanul Wathan dan Shalawat Nahdliyah",
+        indicator: "Menjelaskan isi dan tujuan Shalawat Nahdliyah",
+        prompt: "Jelaskan isi dan tujuan dari pembacaan <strong>Shalawat Nahdliyah</strong> bagi warga Nahdlatul Ulama!",
+        rubric: "Isi dan tujuan Shalawat Nahdliyah adalah: Memohon rahmat dan salam kepada Nabi Muhammad SAW agar umat Islam dan warga NU diberikan semangat, kegemaran, dan kekuatan dalam menghidupkan, menggiatkan, dan memperjuangkan Jam'iyah Nahdlatul Ulama demi meninggikan kalimat Allah SWT (syiar agama Islam) di muka bumi."
+      },
+      {
+        id: 50, kisiNo: "Uraian 5", type: "URAIAN", element: "Sejarah NU", level: "C3",
+        materi: "Hadratussyaikh K. H. Hasyim Asy'ari",
+        indicator: "Menjelaskan bentuk perjuangan KH. Hasyim Asy'ari melawan penjajah",
+        prompt: "Sebutkan dan jelaskan <strong>3 (tiga) bentuk perjuangan Hadratussyaikh KH. Hasyim Asy'ari</strong> dalam melawan penjajah untuk merebut dan mempertahankan kemerdekaan Indonesia!",
+        rubric: "Bentuk perjuangan KH. Hasyim Asy'ari melawan penjajah: 1) Menolak segala bentuk kerja sama dan hadiah/bintang jasa dari pemerintah penjajah Belanda. 2) Mengeluarkan fatwa haram melakukan upacara Seikerei pada masa penjajahan Jepang hingga beliau dipenjara. 3) Mengeluarkan fatwa Resolusi Jihad pada tanggal 22 Oktober 1945 yang mewajibkan umat Islam membela tanah air dan mendorong terbentuknya laskar Hizbullah dan Sabilillah."
+      }
+    ];
+
+    // ==================== STATE APLIKASI ====================
+    let studentInfo = { name: "", className: "", absen: "", school: "" };
+    let currentIdx = 0;
+    let userAnswers = {}; // { [id]: number | number[] | string }
+    let doubtFlags = {};  // { [id]: boolean }
+    let timerSeconds = 90 * 60; // 90 Menit
+    let timerInterval = null;
+    let isTimerPaused = false;
+    let isExamSubmitted = false;
+    let teacherFilterType = "ALL";
+
+    // ==================== FUNGSI NOTIFIKASI & KONFIRMASI (NO ALERT/CONFIRM) ====================
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const bgColors = {
+        info: "bg-nu-800 text-white border-nu-600",
+        success: "bg-emerald-600 text-white border-emerald-400",
+        warning: "bg-amber-500 text-white border-amber-300",
+        error: "bg-red-600 text-white border-red-400"
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-xl border text-xs sm:text-sm font-semibold flex items-center gap-2.5 transform transition-all duration-300 translate-x-0 ${bgColors[type] || bgColors.info}`;
+      toast.innerHTML = `<span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-x-5");
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function showConfirm(title, message, onConfirm) {
+      const modal = document.getElementById("confirm-modal");
+      document.getElementById("confirm-title").textContent = title;
+      document.getElementById("confirm-message").textContent = message;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+
+      const btnOk = document.getElementById("confirm-ok");
+      const btnCancel = document.getElementById("confirm-cancel");
+
+      const cleanup = () => {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        btnOk.onclick = null;
+        btnCancel.onclick = null;
+      };
+
+      btnCancel.onclick = cleanup;
+      btnOk.onclick = () => {
+        cleanup();
+        onConfirm();
+      };
+    }
+
+    // ==================== TIMER LOGIC ====================
+    function startTimer() {
+      const timerBox = document.getElementById("timer-box");
+      timerBox.classList.remove("hidden");
+      timerBox.classList.add("flex");
+
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (!isTimerPaused && !isExamSubmitted) {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            updateTimerDisplay();
+            if (timerSeconds === 300) {
+              showToast("Perhatian: Sisa waktu tinggal 5 menit lagi!", "warning");
+            }
+          } else {
+            clearInterval(timerInterval);
+            showToast("Waktu 90 menit telah habis! Jawaban dikumpulkan otomatis.", "warning");
+            submitExam();
+          }
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(timerSeconds / 60);
+      const secs = timerSeconds % 60;
+      const display = document.getElementById("timer-display");
+      display.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      if (timerSeconds <= 300) {
+        display.classList.remove("text-amber-300");
+        display.classList.add("text-red-400");
+      } else {
+        display.classList.add("text-amber-300");
+        display.classList.remove("text-red-400");
+      }
+    }
+
+    document.getElementById("btn-toggle-timer").addEventListener("click", () => {
+      isTimerPaused = !isTimerPaused;
+      document.getElementById("icon-pause").classList.toggle("hidden", isTimerPaused);
+      document.getElementById("icon-play").classList.toggle("hidden", !isTimerPaused);
+      showToast(isTimerPaused ? "Waktu dijeda sementara." : "Waktu dilanjutkan kembali.", "info");
+    });
+
+    document.getElementById("btn-reset-timer").addEventListener("click", () => {
+      showConfirm("Reset Timer", "Apakah Anda ingin mengatur ulang waktu pengerjaan menjadi 90:00 menit?", () => {
+        timerSeconds = 90 * 60;
+        isTimerPaused = false;
+        document.getElementById("icon-pause").classList.remove("hidden");
+        document.getElementById("icon-play").classList.add("hidden");
+        updateTimerDisplay();
+        showToast("Timer berhasil direset ke 90:00.", "success");
+      });
+    });
+
+    // ==================== LOGIN & INISIALISASI UJIAN ====================
+    document.getElementById("login-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("student-name").value.trim();
+      const className = document.getElementById("student-class").value.trim();
+      const absen = document.getElementById("student-absen").value.trim();
+      const school = document.getElementById("student-school").value.trim();
+
+      if (!name || !className || !absen) {
+        showToast("Mohon lengkapi Nama, Kelas, dan Nomor Absen!", "error");
+        return;
+      }
+
+      studentInfo = { name, className, absen, school };
+
+      // Set tampilan identitas
+      const initials = name.split(" ").map(w => w[0]).slice(0, 2).join("").toUpperCase();
+      document.getElementById("avatar-initials").textContent = initials || "NU";
+      document.getElementById("display-name").textContent = name;
+      document.getElementById("display-class").textContent = className;
+      document.getElementById("display-absen").textContent = absen;
+      document.getElementById("display-school-wrap").textContent = school ? `• ${school}` : "";
+
+      document.getElementById("view-login").classList.add("hidden");
+      document.getElementById("view-exam").classList.remove("hidden");
+
+      buildNavGrids();
+      renderQuestion(0);
+      startTimer();
+      showToast(`Bismillah, selamat mengerjakan ${name}!`, "success");
+    });
+
+    // ==================== NAVIGASI NOMOR SOAL ====================
+    function isQuestionAnswered(q) {
+      const ans = userAnswers[q.id];
+      if (q.type === "PG") return typeof ans === "number";
+      if (q.type === "PGK") return Array.isArray(ans) && ans.length > 0;
+      if (q.type === "ISIAN" || q.type === "URAIAN") return typeof ans === "string" && ans.trim().length > 0;
+      return false;
+    }
+
+    function updateAnsweredCounter() {
+      const count = QUESTIONS.filter(isQuestionAnswered).length;
+      document.getElementById("answered-count").textContent = count;
+    }
+
+    function buildNavGrids() {
+      const containers = {
+        PG: document.getElementById("nav-grid-pg"),
+        PGK: document.getElementById("nav-grid-pgk"),
+        ISIAN: document.getElementById("nav-grid-isian"),
+        URAIAN: document.getElementById("nav-grid-uraian")
+      };
+
+      Object.values(containers).forEach(el => el.innerHTML = "");
+
+      QUESTIONS.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.id = `nav-btn-${q.id}`;
+        btn.textContent = q.id;
+        btn.onclick = () => renderQuestion(idx);
+        btn.className = getNavButtonClass(q, idx === currentIdx);
+        containers[q.type].appendChild(btn);
+      });
+    }
+
+    function getNavButtonClass(q, isActive) {
+      const answered = isQuestionAnswered(q);
+      const doubt = !!doubtFlags[q.id];
+
+      let base = "h-9 rounded-xl font-bold text-xs flex items-center justify-center transition cursor-pointer ";
+      if (isActive) {
+        base += "ring-2 ring-offset-1 ring-nu-800 ";
+      }
+
+      if (doubt) {
+        base += "bg-amber-400 text-amber-950 hover:bg-amber-500";
+      } else if (answered) {
+        base += "bg-nu-600 text-white hover:bg-nu-700";
+      } else {
+        base += "bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200";
+      }
+      return base;
+    }
+
+    function refreshNavStyles() {
+      QUESTIONS.forEach((q, idx) => {
+        const btn = document.getElementById(`nav-btn-${q.id}`);
+        if (btn) {
+          btn.className = getNavButtonClass(q, idx === currentIdx);
+        }
+      });
+      updateAnsweredCounter();
+    }
+
+    // ==================== RENDER SOAL AKTIF ====================
+    function renderQuestion(idx) {
+      currentIdx = idx;
+      const q = QUESTIONS[idx];
+
+      // Update Header Badges
+      const typeLabels = {
+        PG: "Pilihan Ganda (1 Jawaban)",
+        PGK: "Pilihan Ganda Kompleks (Lebih dari 1 Jawaban)",
+        ISIAN: `Isian Singkat (${q.kisiNo})`,
+        URAIAN: `Uraian / Essay (${q.kisiNo})`
+      };
+
+      document.getElementById("q-number-badge").textContent = `Soal No. ${q.id}`;
+      document.getElementById("q-type-badge").textContent = typeLabels[q.type];
+      document.getElementById("q-element-badge").textContent = `${q.element} • ${q.kisiNo}`;
+      document.getElementById("q-level-badge").textContent = `Level ${q.level}`;
+
+      // Prompt
+      document.getElementById("q-prompt").innerHTML = q.prompt;
+
+      // Options Area
+      const area = document.getElementById("q-options-area");
+      area.innerHTML = "";
+
+      if (q.type === "PG") {
+        const letters = ["A", "B", "C", "D"];
+        q.options.forEach((opt, optIdx) => {
+          const isSelected = userAnswers[q.id] === optIdx;
+          const label = document.createElement("label");
+          label.className = `flex items-start gap-3.5 p-4 rounded-2xl border-2 cursor-pointer transition select-none ${
+            isSelected
+              ? "border-nu-600 bg-nu-50/80 shadow-sm"
+              : "border-slate-200 hover:border-nu-300 hover:bg-slate-50"
+          }`;
+          label.innerHTML = `
+            <input type="radio" name="q_${q.id}" class="hidden" ${isSelected ? "checked" : ""} />
+            <span class="w-8 h-8 rounded-xl font-extrabold text-sm flex items-center justify-center shrink-0 transition ${
+              isSelected ? "bg-nu-700 text-white" : "bg-slate-100 text-slate-700"
+            }">${letters[optIdx]}</span>
+            <span class="text-sm sm:text-base text-slate-800 pt-1 leading-relaxed">${opt}</span>
+          `;
+          label.onclick = () => {
+            userAnswers[q.id] = optIdx;
+            renderQuestion(currentIdx);
+          };
+          area.appendChild(label);
+        });
+      } else if (q.type === "PGK") {
+        const currentSelected = Array.isArray(userAnswers[q.id]) ? userAnswers[q.id] : [];
+        const info = document.createElement("div");
+        info.className = "text-xs font-semibold text-nu-800 bg-nu-50 border border-nu-200 px-3.5 py-2 rounded-xl mb-2";
+        info.textContent = "Petunjuk: Centang kotak di sebelah kiri pada semua jawaban yang menurutmu benar (bisa lebih dari satu).";
+        area.appendChild(info);
+
+        q.options.forEach((opt, optIdx) => {
+          const isChecked = currentSelected.includes(optIdx);
+          const label = document.createElement("label");
+          label.className = `flex items-start gap-3.5 p-4 rounded-2xl border-2 cursor-pointer transition select-none ${
+            isChecked
+              ? "border-nu-600 bg-nu-50/80 shadow-sm"
+              : "border-slate-200 hover:border-nu-300 hover:bg-slate-50"
+          }`;
+          label.innerHTML = `
+            <div class="w-6 h-6 mt-0.5 rounded-lg border-2 flex items-center justify-center shrink-0 transition ${
+              isChecked ? "bg-nu-700 border-nu-700 text-white" : "border-slate-300 bg-white"
+            }">
+              ${isChecked ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>' : ''}
+            </div>
+            <span class="text-sm sm:text-base text-slate-800 leading-relaxed">${opt}</span>
+          `;
+          label.onclick = (e) => {
+            e.preventDefault();
+            let updated = Array.isArray(userAnswers[q.id]) ? [...userAnswers[q.id]] : [];
+            if (updated.includes(optIdx)) {
+              updated = updated.filter(i => i !== optIdx);
+            } else {
+              updated.push(optIdx);
+            }
+            userAnswers[q.id] = updated;
+            renderQuestion(currentIdx);
+          };
+          area.appendChild(label);
+        });
+      } else if (q.type === "ISIAN") {
+        const val = userAnswers[q.id] || "";
+        area.innerHTML = `
+          <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200">
+            <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">Tuliskan Jawaban Singkatmu:</label>
+            <input type="text" id="input-isian-${q.id}" value="${escapeHtml(val)}" placeholder="Ketik jawaban singkat di sini..." class="w-full px-4 py-3.5 rounded-xl border-2 border-slate-300 focus:border-nu-600 focus:ring-4 focus:ring-nu-500/15 outline-none text-base font-semibold text-slate-800 bg-white transition" />
+            <p class="text-xs text-slate-500 mt-2">* Penulisan huruf besar/kecil tidak memengaruhi penilaian otomatis.</p>
+          </div>
+        `;
+        const inp = document.getElementById(`input-isian-${q.id}`);
+        inp.addEventListener("input", (e) => {
+          userAnswers[q.id] = e.target.value;
+          refreshNavStyles();
+        });
+      } else if (q.type === "URAIAN") {
+        const val = userAnswers[q.id] || "";
+        area.innerHTML = `
+          <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200">
+            <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">Tuliskan Jawaban Uraianmu Secara Lengkap & Jelas:</label>
+            <textarea id="input-uraian-${q.id}" rows="5" placeholder="Tuliskan penjelasanmu secara lengkap dan runtut di sini..." class="w-full px-4 py-3.5 rounded-xl border-2 border-slate-300 focus:border-nu-600 focus:ring-4 focus:ring-nu-500/15 outline-none text-sm sm:text-base text-slate-800 bg-white transition leading-relaxed">${escapeHtml(val)}</textarea>
+          </div>
+        `;
+        const txt = document.getElementById(`input-uraian-${q.id}`);
+        txt.addEventListener("input", (e) => {
+          userAnswers[q.id] = e.target.value;
+          refreshNavStyles();
+        });
+      }
+
+      // Checkbox Ragu-ragu
+      document.getElementById("chk-doubt").checked = !!doubtFlags[q.id];
+
+      // Tombol Prev/Next
+      document.getElementById("btn-prev").disabled = idx === 0;
+      const btnNextText = document.getElementById("btn-next-text");
+      if (idx === QUESTIONS.length - 1) {
+        btnNextText.textContent = "Selesai & Kumpulkan";
+      } else {
+        btnNextText.textContent = "Selanjutnya";
+      }
+
+      refreshNavStyles();
+    }
+
+    function prevQuestion() {
+      if (currentIdx > 0) renderQuestion(currentIdx - 1);
+    }
+
+    function nextQuestion() {
+      if (currentIdx < QUESTIONS.length - 1) {
+        renderQuestion(currentIdx + 1);
+      } else {
+        confirmSubmitExam();
+      }
+    }
+
+    function toggleDoubt() {
+      const q = QUESTIONS[currentIdx];
+      doubtFlags[q.id] = document.getElementById("chk-doubt").checked;
+      refreshNavStyles();
+    }
+
+    // ==================== PENILAIAN & SUBMIT UJIAN ====================
+    function confirmSubmitExam() {
+      const answered = QUESTIONS.filter(isQuestionAnswered).length;
+      const unanswered = QUESTIONS.length - answered;
+      const msg = unanswered > 0
+        ? `Masih ada ${unanswered} soal yang belum dijawab. Apakah Anda yakin ingin mengumpulkan jawaban sekarang?`
+        : "Semua 50 soal sudah terisi! Apakah Anda yakin ingin mengakhiri ujian dan melihat hasil nilai?";
+
+      showConfirm("Kumpulkan Jawaban", msg, () => {
+        submitExam();
+      });
+    }
+
+    function normalizeText(str) {
+      return (str || "")
+        .toLowerCase()
+        .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()'"]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function evaluateQuestion(q) {
+      const ans = userAnswers[q.id];
+      if (q.type === "PG") {
+        return ans === q.answer;
+      }
+      if (q.type === "PGK") {
+        if (!Array.isArray(ans) || ans.length !== q.answers.length) return false;
+        const sortedUser = [...ans].sort((a, b) => a - b);
+        const sortedKey = [...q.answers].sort((a, b) => a - b);
+        return sortedUser.every((v, i) => v === sortedKey[i]);
+      }
+      if (q.type === "ISIAN") {
+        if (!ans || typeof ans !== "string") return false;
+        const normUser = normalizeText(ans);
+        if (!normUser) return false;
+        return q.acceptedAnswers.some(key => {
+          const normKey = normalizeText(key);
+          return normUser === normKey || (normKey.length >= 4 && normUser.includes(normKey));
+        });
+      }
+      return null; // URAIAN dinilai manual
+    }
+
+    function submitExam() {
+      isExamSubmitted = true;
+      if (timerInterval) clearInterval(timerInterval);
+      document.getElementById("timer-box").classList.add("hidden");
+
+      let pgCorrect = 0;
+      let pgkCorrect = 0;
+      let isianCorrect = 0;
+
+      QUESTIONS.forEach(q => {
+        const res = evaluateQuestion(q);
+        if (q.type === "PG" && res) pgCorrect++;
+        if (q.type === "PGK" && res) pgkCorrect++;
+        if (q.type === "ISIAN" && res) isianCorrect++;
+      });
+
+      // Bobot otomatis (No 1-45): PG (30x1=30) + PGK (5x2=10) + Isian (10x2=20) = 60 poin maksimal otomatis,
+      // dikonversi ke skala 100 untuk bagian otomatis agar mudah dipahami siswa SD/MI.
+      const rawAutoPoints = (pgCorrect * 1) + (pgkCorrect * 2) + (isianCorrect * 2); // max 60
+      const convertedAutoScore = Math.round((rawAutoPoints / 60) * 100);
+
+      let predicate = "Perlu Bimbingan";
+      if (convertedAutoScore >= 90) predicate = "Mumtaz / Sangat Baik (A)";
+      else if (convertedAutoScore >= 80) predicate = "Jayyid Jiddan / Baik (B)";
+      else if (convertedAutoScore >= 70) predicate = "Jayyid / Cukup (C)";
+
+      document.getElementById("res-student-name").textContent = studentInfo.name;
+      document.getElementById("res-student-meta").textContent = `${studentInfo.className} • No. Absen ${studentInfo.absen}${studentInfo.school ? " • " + studentInfo.school : ""}`;
+      document.getElementById("res-auto-score").textContent = convertedAutoScore;
+      document.getElementById("res-predicate").textContent = `Predikat: ${predicate}`;
+      document.getElementById("res-pg-correct").textContent = pgCorrect;
+      document.getElementById("res-pgk-correct").textContent = pgkCorrect;
+      document.getElementById("res-isian-correct").textContent = isianCorrect;
+
+      document.getElementById("view-exam").classList.add("hidden");
+      document.getElementById("view-result").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      renderReviewList("all");
+      showToast("Alhamdulillah! Jawaban berhasil dikumpulkan.", "success");
+    }
+
+    function renderReviewList(filter) {
+      const container = document.getElementById("review-list");
+      container.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      QUESTIONS.forEach(q => {
+        const isCorrect = evaluateQuestion(q);
+        if (filter === "wrong" && (isCorrect === true || q.type === "URAIAN")) return;
+        if (filter === "uraian" && q.type !== "URAIAN") return;
+
+        let statusBadge = "";
+        let borderClass = "border-slate-200";
+        if (q.type === "URAIAN") {
+          statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 font-bold text-xs">Koreksi Rubrik Guru</span>`;
+          borderClass = "border-amber-200 bg-amber-50/20";
+        } else if (isCorrect) {
+          statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-bold text-xs">✓ Benar</span>`;
+          borderClass = "border-emerald-200 bg-emerald-50/20";
+        } else {
+          statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-red-100 text-red-700 font-bold text-xs">✗ Kurang Tepat</span>`;
+          borderClass = "border-red-200 bg-red-50/20";
+        }
+
+        let userAnsDisplay = "-";
+        let keyAnsDisplay = "";
+
+        if (q.type === "PG") {
+          const uIdx = userAnswers[q.id];
+          userAnsDisplay = typeof uIdx === "number" ? `${letters[uIdx]}. ${q.options[uIdx]}` : "<em class='text-slate-400'>Tidak dijawab</em>";
+          keyAnsDisplay = `${letters[q.answer]}. ${q.options[q.answer]}`;
+        } else if (q.type === "PGK") {
+          const uArr = Array.isArray(userAnswers[q.id]) ? userAnswers[q.id] : [];
+          userAnsDisplay = uArr.length > 0 ? uArr.map(i => `• ${q.options[i]}`).join("<br/>") : "<em class='text-slate-400'>Tidak dijawab</em>";
+          keyAnsDisplay = q.answers.map(i => `• ${q.options[i]}`).join("<br/>");
+        } else if (q.type === "ISIAN") {
+          userAnsDisplay = userAnswers[q.id] ? escapeHtml(userAnswers[q.id]) : "<em class='text-slate-400'>Tidak dijawab</em>";
+          keyAnsDisplay = q.displayAnswer;
+        } else if (q.type === "URAIAN") {
+          userAnsDisplay = userAnswers[q.id] ? escapeHtml(userAnswers[q.id]) : "<em class='text-slate-400'>Tidak dijawab</em>";
+          keyAnsDisplay = q.rubric;
+        }
+
+        const card = document.createElement("div");
+        card.className = `p-5 rounded-2xl border ${borderClass}`;
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-sm text-nu-900">No. ${q.id}</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-medium">${q.kisiNo} • ${q.element} (${q.level})</span>
+            </div>
+            ${statusBadge}
+          </div>
+          <div class="text-sm sm:text-base font-semibold text-slate-800 mb-3">${q.prompt}</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="p-3 rounded-xl bg-white border border-slate-200">
+              <div class="font-bold text-slate-500 text-[11px] uppercase mb-1">Jawabanmu:</div>
+              <div class="text-slate-800 font-medium">${userAnsDisplay}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-nu-50/70 border border-nu-200">
+              <div class="font-bold text-nu-800 text-[11px] uppercase mb-1">${q.type === "URAIAN" ? "Pedoman / Kunci Uraian:" : "Kunci Jawaban:"}</div>
+              <div class="text-nu-950 font-semibold">${keyAnsDisplay}</div>
+            </div>
+          </div>
+          ${q.explanation ? `<div class="mt-2.5 text-xs text-slate-600 bg-white/80 px-3 py-2 rounded-xl border border-slate-100"><strong>Penjelasan:</strong> ${q.explanation}</div>` : ""}
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function filterReview(type) {
+      document.querySelectorAll(".filter-rev-btn").forEach(btn => {
+        btn.classList.remove("bg-nu-700", "text-white");
+        btn.classList.add("bg-slate-100", "text-slate-700");
+      });
+      event.target.classList.remove("bg-slate-100", "text-slate-700");
+      event.target.classList.add("bg-nu-700", "text-white");
+      renderReviewList(type);
+    }
+
+    function restartExam() {
+      showConfirm("Ulangi Latihan", "Semua jawaban sebelumnya akan dihapus dan waktu direset menjadi 90 menit. Lanjutkan?", () => {
+        userAnswers = {};
+        doubtFlags = {};
+        currentIdx = 0;
+        isExamSubmitted = false;
+        isTimerPaused = false;
+        timerSeconds = 90 * 60;
+        updateTimerDisplay();
+        document.getElementById("view-result").classList.add("hidden");
+        document.getElementById("view-exam").classList.remove("hidden");
+        buildNavGrids();
+        renderQuestion(0);
+        startTimer();
+      });
+    }
+
+    // ==================== MODE GURU: KISI-KISI & KUNCI ====================
+    function openTeacherModal() {
+      const modal = document.getElementById("teacher-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      renderTeacherTable();
+    }
+
+    function closeTeacherModal() {
+      const modal = document.getElementById("teacher-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function setTeacherFilter(type) {
+      teacherFilterType = type;
+      document.querySelectorAll(".t-filter-btn").forEach(btn => {
+        btn.classList.remove("bg-nu-700", "text-white");
+        btn.classList.add("bg-white", "border", "border-slate-300", "text-slate-700");
+      });
+      event.target.classList.remove("bg-white", "border", "border-slate-300", "text-slate-700");
+      event.target.classList.add("bg-nu-700", "text-white");
+      renderTeacherTable();
+    }
+
+    function renderTeacherTable() {
+      const tbody = document.getElementById("teacher-table-body");
+      const keyword = (document.getElementById("teacher-search").value || "").toLowerCase();
+      const letters = ["A", "B", "C", "D"];
+      tbody.innerHTML = "";
+
+      QUESTIONS.forEach(q => {
+        if (teacherFilterType !== "ALL" && q.type !== teacherFilterType) return;
+
+        let keyText = "";
+        if (q.type === "PG") {
+          keyText = `${letters[q.answer]}. ${stripTags(q.options[q.answer])}`;
+        } else if (q.type === "PGK") {
+          keyText = q.answers.map(i => `• ${stripTags(q.options[i])}`).join("<br/>");
+        } else if (q.type === "ISIAN") {
+          keyText = q.displayAnswer;
+        } else {
+          keyText = q.rubric;
+        }
+
+        const searchable = `${q.id} ${q.kisiNo} ${q.element} ${q.materi} ${q.indicator} ${keyText}`.toLowerCase();
+        if (keyword && !searchable.includes(keyword)) return;
+
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-slate-50 align-top";
+        tr.innerHTML = `
+          <td class="p-3 font-extrabold text-nu-900 text-center">${q.id}</td>
+          <td class="p-3 font-semibold text-slate-700 whitespace-nowrap">${q.kisiNo}</td>
+          <td class="p-3">
+            <span class="inline-block px-2 py-0.5 rounded bg-nu-100 text-nu-800 font-bold text-[11px] mb-1">${q.element}</span>
+            <div class="text-slate-700 text-xs">${q.materi}</div>
+          </td>
+          <td class="p-3 text-slate-700">${q.indicator}</td>
+          <td class="p-3 text-center"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold text-xs">${q.level}</span></td>
+          <td class="p-3 font-semibold text-nu-900">${keyText}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // ==================== HELPER ====================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function stripTags(html) {
+      const tmp = document.createElement("div");
+      tmp.innerHTML = html;
+      return tmp.textContent || tmp.innerText || "";
+    }
+  </script>
+</body>
+</html>
